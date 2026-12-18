@@ -48,6 +48,21 @@ type UserSession struct {
 	CreationTime time.Time  `json:"creation_time"`
 	LastUsedTime time.Time  `json:"last_used_time"`
 	ValidDomains []string   `json:"valid_domains"`
+
+	// Whether this is the key the session list was requested with
+	Current bool `json:"current"`
+
+	// What the key is allowed to do. File covers the file and list APIs
+	FileRead        bool `json:"file_read"`
+	FileWrite       bool `json:"file_write"`
+	FilesystemRead  bool `json:"filesystem_read"`
+	FilesystemWrite bool `json:"filesystem_write"`
+	AccountRead     bool `json:"account_read"`
+	AccountWrite    bool `json:"account_write"`
+	SessionRead     bool `json:"session_read"`
+	SessionWrite    bool `json:"session_write"`
+	BillingRead     bool `json:"billing_read"`
+	BillingWrite    bool `json:"billing_write"`
 }
 
 // UserRegister registers a new user on the Pixeldrain server. username and
