@@ -1,15 +1,14 @@
 package pixelapi
 
-// Recaptcha stores the site keys of the captcha providers. A key is empty when
-// that provider is not configured
-type Recaptcha struct {
-	SiteKey         string `json:"site_key"`
-	HCaptchaSiteKey string `json:"hcaptcha_site_key"`
+// Captcha stores the hCaptcha site keys for the registration form and for
+// hotlink protection. A key is empty when that captcha is disabled
+type Captcha struct {
+	HCaptchaSiteKey        string `json:"hcaptcha_site_key"`
+	HCaptchaHotlinkSiteKey string `json:"hcaptcha_hotlink_site_key"`
 }
 
-// GetMiscRecaptcha gets the reCaptcha site key from the pixelapi server. If
-// reCaptcha is disabled the key will be empty
-func (p *PixelAPI) GetMiscRecaptcha() (resp Recaptcha, err error) {
+// GetMiscCaptcha gets the hCaptcha site keys from the pixelapi server
+func (p *PixelAPI) GetMiscCaptcha() (resp Captcha, err error) {
 	return resp, p.jsonRequest("GET", "misc/recaptcha", &resp)
 }
 

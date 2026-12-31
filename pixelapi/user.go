@@ -67,9 +67,7 @@ type UserSession struct {
 
 // UserRegister registers a new user on the Pixeldrain server. username and
 // password are always required. email is optional, but without it you will not
-// be able to reset your password in case you forget it. captcha depends on
-// whether reCaptcha is enabled on the Pixeldrain server, this can be checked
-// through the GetRecaptcha function.
+// be able to reset your password in case you forget it.
 //
 // The register API can return multiple errors, which will be stored in the
 // Errors array. Check for len(Errors) == 0 to see if an error occurred. If err
